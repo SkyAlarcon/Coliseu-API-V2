@@ -10,7 +10,7 @@ route.get("/enabled-swordplayers/:id_clan", validateSession, isStaff, controller
 route.get("/full-info", validateSession, isAdmin, controller.getAllSwordplayersWithFullClanInfo)
 route.get("/stats", controller.getAllSwordplayersWithStats)
 route.get("/stats", validateSession, isAdmin, controller.getAllSwordplayersWithStats)
-// route.get("/:id", controller.getPlayerById)
+route.get("/:id", controller.getPlayerById)
 route.get("/", controller.getAllPlayers)
 
 route.post("/new", validateSession, isStaff, controller.postPlayer)
