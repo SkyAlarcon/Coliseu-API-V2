@@ -63,7 +63,7 @@ const creationQuery = {
     );`,
 
   'combats': `CREATE TABLE combats (
-    id INT NOT NULL UNIQUE AUTO_INCREMENT PRIMARY KEY,
+    id INT NOT NULL UNIQUE AUTO_INCREMENT,
     id_swp1 INT NOT NULL,
       FOREIGN KEY (id_swp1) REFERENCES swordplayers(id) ON DELETE CASCADE,
     id_weapon1 INT NOT NULL,
@@ -77,6 +77,7 @@ const creationQuery = {
     rounds_scored2 INT NOT NULL,
       CHECK (rounds_scored2 > -1),
     id_creator CHAR(36) NOT NULL,
+    PRIMARY KEY (id_swp1, id_swp2),
     CHECK (id_swp1 < id_swp2)
 );`
 }
