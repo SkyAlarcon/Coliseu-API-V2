@@ -116,8 +116,14 @@ async function postCombat(req, res) {
       
     const foundCombat = await combatServ.getCombatBySwordplayers(idSwp1, idSwp2)
     if(foundCombat) return res.status(409).json(resObj)
+  } catch (err) {
+    console.log(err)
+    return res.status(500).json(err.message)
+  }
+  
+  try {
     await combatServ.newCombat(idSwp1, idWeapon1, roundsScored1, idSwp2, idWeapon2, roundsScored2, userId)
-
+  
     return res.status(201).json(resObj)
   } catch (err) {
     console.log(err)
